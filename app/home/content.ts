@@ -1,15 +1,11 @@
-import type { StaticImageData } from "next/image";
-import sxmQuiz from "public/sxm-quiz.png";
-import sxmAirport from "public/sxm-airport.png";
-import sxmPoi from "public/sxm-pois.png";
-
 export const FRINGE_STUDY = 25;
 
 /** Lab studies used on Deck project cards (order matches project index). */
 export const PROJECT_CARD_STUDIES = [
   { n: 14, name: "Split" },
   { n: 41, name: "Sash" },
-  { n: 25, name: "Fringe" }
+  { n: 25, name: "Fringe" },
+  { n: 42, name: "Pillars" }
 ] as const;
 
 export function projectCardStudy(index: number) {
@@ -29,28 +25,33 @@ export const PROJECTS: {
   title: string;
   description: string;
   stack: string[];
-  img: StaticImageData;
+  href?: string;
 }[] = [
   {
-    title: "SXM Quiz",
-    stack: ["Next.Js", "Supabase", "TailwindCSS"],
-    img: sxmQuiz,
+    title: "My Saint-Martin Flag",
+    stack: ["Next.Js", "TailwindCSS", "TypeScript"],
+    href: "https://www.mysaintmartinflag.com/en",
     description:
-      "A quiz-based website that educates users about the culture of Saint Martin, tests their knowledge about the island, and allows the community to share their insights by writing and uploading articles."
+      "Site for the Collectivité's new flag. It took public design submissions and ran the citizen vote that came before adoption."
   },
   {
-    title: "SXM Airport",
-    stack: ["Next.Js", "Firebase", "CSS"],
-    img: sxmAirport,
+    title: "Collectivité of Saint-Martin",
+    stack: ["Next.Js", "TypeScript", "TailwindCSS"],
+    href: "https://www.com-saint-martin.fr/en",
     description:
-      "A project that displays arrivals and departures for Princess Juliana Airport, featuring an interactive map for live flight tracking."
+      "Official site for the Collectivité of Saint-Martin. People use it to find services, start administrative procedures, read alerts, and follow local news."
   },
   {
     title: "SXM POI",
     stack: ["Next.Js", "PostgreSQL", "CSS"],
-    img: sxmPoi,
     description:
       "This was my first major project after learning React and Next.js. It features an interactive map showcasing various points of interest around the island."
+  },
+  {
+    title: "Yalography",
+    stack: ["Next.Js", "Supabase", "TailwindCSS"],
+    description:
+      "Photography portfolio for Yasmino. Galleries on the front, a dashboard behind it where they manage client bookings."
   }
 ];
 

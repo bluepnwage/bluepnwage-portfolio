@@ -1,18 +1,18 @@
 "use client";
 
 import { useSpotify } from "util/use-spotify";
-import { WASH_BG_DEFAULTS, WIDGET_BG_DEFAULTS } from "./proto/home/background-defaults";
-import { Page } from "./proto/home/chrome";
-import { FRINGE_STUDY } from "./proto/home/content";
-import { DeckCards, DeckPlayer } from "./proto/home/deck";
-import { FringeField, FringeTile } from "./proto/home/fringe-field";
+import { WASH_BG_DEFAULTS, WIDGET_BG_DEFAULTS } from "./home/background-defaults";
+import { Page } from "./home/chrome";
+import { FRINGE_STUDY } from "./home/content";
+import { DeckCards, DeckPlayer } from "./home/deck";
+import { FringeField, FringeTile } from "./home/fringe-field";
 import {
   GROUND_COLOR_DEFAULTS,
   WIDGET_GROUND_DEFAULT,
   shaderParamsWithGround
-} from "./proto/home/ground-color";
-import { PosterChrome } from "./proto/home/poster";
-import "./proto/home/home.css";
+} from "./home/ground-color";
+import { PosterChrome } from "./home/poster";
+import "./home/home.css";
 
 const GROUND = GROUND_COLOR_DEFAULTS[2];
 const GROUND_PARAMS = shaderParamsWithGround(WASH_BG_DEFAULTS, GROUND);
@@ -29,7 +29,6 @@ export function HomeView({ displayClass }: { displayClass: string }) {
         kind="deck"
         direction="wash"
         groundColor={GROUND}
-        homeHref="/"
         player={playing}
         ground={
           <FringeTile

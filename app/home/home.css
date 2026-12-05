@@ -25,7 +25,7 @@
   --home-dock-height: 6.5rem;
   --home-dock-gap: 2.5rem;
   --home-gutter: 1rem;
-  --home-column-max: 40rem;
+  --home-column-max: 900px;
   --home-column: min(var(--home-column-max), calc(100% - 2 * var(--home-gutter)));
   --border-hairline: 1px;
   position: fixed;
@@ -130,6 +130,7 @@
 }
 
 .wrap-page[data-kind="deck"] .wrap-main {
+  padding-top: 4.5rem;
   padding-bottom: calc(
     var(--home-dock-bottom) + var(--home-dock-height) + var(--home-dock-gap)
   );
@@ -149,17 +150,15 @@
 }
 
 .wrap-page[data-kind="deck"] .wrap-deck .wrap-card {
-  aspect-ratio: 16 / 9;
-  min-height: 0;
+  min-height: 12.5rem;
 }
 
 .wrap-page[data-kind="deck"] .wrap-deck .wrap-card-body {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: 100%;
-  min-height: 0;
   gap: 0.5rem;
+  min-height: 12.5rem;
   padding: 1rem 1.15rem 1.1rem;
 }
 
@@ -172,10 +171,63 @@
 }
 
 .wrap-page[data-kind="deck"] .wrap-deck .proto-artist {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  text-wrap: pretty;
+}
+
+.wrap-page[data-kind="deck"] .bento-slot-featured {
+  grid-area: featured;
+}
+
+.wrap-page[data-kind="deck"] .bento-slot-s1 {
+  grid-area: s1;
+}
+
+.wrap-page[data-kind="deck"] .bento-slot-s2 {
+  grid-area: s2;
+}
+
+.wrap-page[data-kind="deck"] .bento-slot-s3 {
+  grid-area: s3;
+}
+
+.wrap-page[data-kind="deck"] .bento-grid--twin {
+  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-rows: auto auto auto;
+  align-items: stretch;
+  grid-template-areas:
+    "featured s1"
+    "featured s2"
+    "s3 s3";
+}
+
+.wrap-page[data-kind="deck"] .bento-grid > li {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.wrap-page[data-kind="deck"] .bento-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.wrap-page[data-kind="deck"] .bento-card-body {
+  padding: 3.25rem 1.15rem 1.1rem;
+}
+
+.wrap-page[data-kind="deck"] .bento-card-title {
+  font-size: 1.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.wrap-page[data-kind="deck"] .bento-grid .wrap-card {
+  transition-property: box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
 }
 
 .wrap-now-kicker {
@@ -580,6 +632,25 @@
     text-decoration: underline;
     text-decoration-thickness: from-font;
     text-underline-position: from-font;
+  }
+
+  .wrap-page[data-kind="deck"] .bento-grid .wrap-card:hover {
+    box-shadow: 0 0 0 1px oklch(1 0 0 / 0.16);
+  }
+}
+
+@media (max-width: 36rem) {
+  .wrap-page[data-kind="deck"] .bento-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wrap-page[data-kind="deck"] .bento-slot-featured {
+    order: -1;
+  }
+
+  .wrap-page[data-kind="deck"] .bento-card {
+    aspect-ratio: 16 / 9;
   }
 }
 

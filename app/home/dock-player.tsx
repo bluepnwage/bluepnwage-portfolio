@@ -1,21 +1,20 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode
-} from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Maximize, Minimize } from "lucide-react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { SpotifyData } from "interfaces";
-import { Liquid } from "./liquid";
 
-export type PlayerProps = {
-  data: SpotifyData;
-  study: number;
-  displayClass?: string;
+export const DOCK_FIXTURE: SpotifyData = {
+  isPlaying: true,
+  title: "#BrooklynBloodPop! (feat. a featured artist with a long name)",
+  artist: "Aqua, PinkPantheress, & Kenny Beats",
+  album: "to hell with it (deluxe reissue)",
+  albumImageUrl: "https://i.scdn.co/image/ab67616d0000b273a91c10fe9472d9bd89802e5a",
+  songUrl: "https://open.spotify.com",
+  albumUrl: "https://open.spotify.com",
+  artistUrl: "https://open.spotify.com",
+  progressMs: 73_400,
+  durationMs: 187_000,
+  explicit: true
 };
 
 const ClockContext = createContext({ progress: 0, duration: 1 });
@@ -69,37 +68,17 @@ export function ClockProvider({
   );
 }
 
-export function useClock() {
+function useClock() {
   return useContext(ClockContext);
 }
 
-export function formatTime(ms: number) {
+function formatTime(ms: number) {
   const total = Math.floor(ms / 1000);
   const minutes = Math.floor(total / 60)
     .toString()
     .padStart(2, "0");
   const seconds = (total % 60).toString().padStart(2, "0");
   return `${minutes}:${seconds}`;
-}
-
-export function ExpandButton({
-  expanded,
-  onClick
-}: {
-  expanded: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      className="proto-expand"
-      aria-label={expanded ? "Minimize player" : "Expand player"}
-      aria-expanded={expanded}
-      onClick={onClick}
-    >
-      {expanded ? <Minimize size={16} /> : <Maximize size={16} />}
-    </button>
-  );
 }
 
 export function ExplicitBadge() {
@@ -143,55 +122,6 @@ export function ProgressBar({
         </div>
       ) : null}
     </div>
-  );
-}
-
-export function FringeShell({
-  data,
-  study,
-  expanded,
-  className,
-  displayClass,
-  children
-}: PlayerProps & {
-  expanded: boolean;
-  className: string;
-  children: ReactNode;
-}) {
-  return (
-    <ClockProvider
-      startMs={data.progressMs}
-      durationMs={data.durationMs}
-    >
-      <article
-        className={`proto-player ${className} ${displayClass ?? ""}`}
-        data-expanded={expanded ? "true" : "false"}
-      >
-        <Liquid study={study} />
-        {children}
-      </article>
-    </ClockProvider>
-  );
-}
-
-export function FadeBlock({ show, children }: { show: boolean; children: ReactNode }) {
-  const reduced = useReducedMotion() === true;
-  return (
-    <AnimatePresence>
-      {show ? (
-        <motion.div
-          key="fade"
-          initial={reduced ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={reduced ? undefined : { opacity: 0 }}
-          transition={
-            reduced ? { duration: 0 } : { duration: 0.2, ease: [0.32, 0.72, 0, 1] }
-          }
-        >
-          {children}
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
   );
 }
 

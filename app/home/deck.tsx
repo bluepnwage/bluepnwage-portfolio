@@ -2,12 +2,24 @@
 
 import type { SpotifyData } from "interfaces";
 import type { StudyParams } from "util/wrapped-shader/params";
-import { FIXTURE } from "../spotify-widget/fixture";
-import { ClockProvider, ExplicitBadge, ProgressBar, SpotifyLogo } from "../spotify-widget/shared";
+import {
+  ClockProvider,
+  DOCK_FIXTURE,
+  ExplicitBadge,
+  ProgressBar,
+  SpotifyLogo
+} from "./dock-player";
 import { PROJECTS, PROJECTS_HEADING, projectCardStudy } from "./content";
 import { FringeTile } from "./fringe-field";
 
 const PROJECTS_HEADING_ID = "wrap-projects-heading";
+
+const TWIN_SLOTS = [
+  { projectIndex: 0, area: "featured", featured: true },
+  { projectIndex: 1, area: "s1" },
+  { projectIndex: 2, area: "s2" },
+  { projectIndex: 3, area: "s3" }
+] as const;
 
 export function DeckCards({
   heading = PROJECTS_HEADING,
@@ -28,12 +40,14 @@ export function DeckCards({
         {heading}
         {count ? <span className="wrap-section-count">{count}</span> : null}
       </h2>
-      <ul className="wrap-deck">
-        {PROJECTS.map((project, index) => (
+      <ul className="wrap-deck bento-grid bento-grid--twin">
+        {TWIN_SLOTS.map((slot) => (
           <DeckProjectCard
-            key={project.title}
-            project={project}
-            index={index}
+            key={slot.area}
+            project={PROJECTS[slot.projectIndex]}
+            index={slot.projectIndex}
+            area={slot.area}
+            featured={slot.area === "featured"}
           />
         ))}
       </ul>
@@ -43,23 +57,41 @@ export function DeckCards({
 
 function DeckProjectCard({
   project,
-  index
+  index,
+  area,
+  featured = false
 }: {
   project: (typeof PROJECTS)[number];
   index: number;
+  area: string;
+  featured?: boolean;
 }) {
   const study = projectCardStudy(index).n;
 
   return (
-    <li>
-      <article className="wrap-card">
+    <li
+      className={`bento-slot bento-slot-${area}${featured ? " bento-slot-featured" : ""}`}
+    >
+      <article className="wrap-card bento-card">
         <FringeTile
           className="wrap-card-liquid"
           study={study}
         />
-        <div className="wrap-card-body">
+        <div className="wrap-card-body bento-card-body">
           <p className="proto-kicker">{String(index + 1).padStart(2, "0")}</p>
-          <h3 className="proto-title">{project.title}</h3>
+          <h3 className={featured ? "proto-title bento-card-title" : "proto-title"}>
+            {project.href ? (
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {project.title}
+              </a>
+            ) : (
+              project.title
+            )}
+          </h3>
           <p className="proto-artist">{project.description}</p>
         </div>
       </article>
@@ -69,7 +101,7 @@ function DeckProjectCard({
 
 export function DeckPlayer({
   params,
-  data = FIXTURE
+  data = DOCK_FIXTURE
 }: {
   params?: StudyParams;
   data?: SpotifyData;

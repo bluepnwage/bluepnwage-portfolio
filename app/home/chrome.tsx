@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { groundColorCss, type GroundColor } from "./ground-color";
 
@@ -15,30 +14,12 @@ export function SkipLink() {
   );
 }
 
-export function ProtoNav({ homeHref = "/proto/home" }: { homeHref?: string }) {
-  return (
-    <nav
-      className="home-nav"
-      aria-label="Primary"
-    >
-      <Link
-        href={homeHref}
-        aria-current="page"
-      >
-        Home
-      </Link>
-      <Link href="/recipes">Recipes</Link>
-    </nav>
-  );
-}
-
 export function Page({
   displayClass,
   kind,
   direction,
   groundColor,
   ground,
-  homeHref,
   player,
   children
 }: {
@@ -47,7 +28,6 @@ export function Page({
   direction?: string;
   groundColor?: GroundColor;
   ground?: ReactNode;
-  homeHref?: string;
   player?: boolean;
   children: ReactNode;
 }) {
@@ -65,9 +45,6 @@ export function Page({
     >
       {ground}
       <SkipLink />
-      <header className="wrap-head">
-        <ProtoNav homeHref={homeHref} />
-      </header>
       <main
         id="home-content"
         className="wrap-main"

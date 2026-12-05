@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 
 export function SiteChrome({ children }: { children: ReactNode }) {
   const path = usePathname();
-  if (path === "/" || path.startsWith("/proto")) {
+  if (path === "/") {
     return children;
   }
 

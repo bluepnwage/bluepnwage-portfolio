@@ -7,7 +7,9 @@ const [firstName, lastName] = BIO.name.split(" ");
 export function PosterChrome() {
   return (
     <>
-      <p className="proto-kicker wrap-kicker">Frontend · Saint-Martin</p>
+      <p className="proto-kicker wrap-kicker">
+        frontend developer · {BIO.place}
+      </p>
       <h1 className="wrap-poster-name">
         <span>{firstName}</span>
         <span>{lastName}</span>
