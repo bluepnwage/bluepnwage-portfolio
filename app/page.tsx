@@ -1,13 +1,11 @@
-import { Projects } from "components/projects";
-import { Bio } from "../components/bio/Bio";
-import { Contact } from "../components/contact/Contact";
+import { Archivo } from "next/font/google";
+import { HomeView } from "./home-view";
 
-export default async function Home() {
-  return (
-    <>
-      <Bio />
-      <Projects />
-      <Contact />
-    </>
-  );
+const display = Archivo({
+  subsets: ["latin"],
+  display: "swap"
+});
+
+export default function Home() {
+  return <HomeView displayClass={display.className} />;
 }

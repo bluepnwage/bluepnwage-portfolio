@@ -1,15 +1,28 @@
+import { getMockNowPlaying, isSpotifyMockEnabled } from "util/spotify-mock";
 import { getNowPlaying } from "util/spotify";
 export const runtime = "edge";
 export const dynamic = "force-dynamic";
 
+const jsonHeaders = {
+  "content-type": "application/json"
+} as const;
+
 export const GET = async () => {
+  if (isSpotifyMockEnabled()) {
+    return new Response(JSON.stringify(getMockNowPlaying()), {
+      status: 200,
+      headers: {
+        ...jsonHeaders,
+        "cache-control": "no-store"
+      }
+    });
+  }
+
   const response = await getNowPlaying();
   if (response.status === 204 || response.status > 400) {
     return new Response(JSON.stringify({ isPlaying: false }), {
       status: 200,
-      headers: {
-        "content-type": "application/json"
-      }
+      headers: jsonHeaders
     });
   }
 
@@ -17,9 +30,7 @@ export const GET = async () => {
   if (song.item === null) {
     return new Response(JSON.stringify({ isPlaying: false }), {
       status: 200,
-      headers: {
-        "content-type": "application/json"
-      }
+      headers: jsonHeaders
     });
   }
 
@@ -52,7 +63,7 @@ export const GET = async () => {
   return new Response(JSON.stringify(obj), {
     status: 200,
     headers: {
-      "content-type": "application/json",
+      ...jsonHeaders,
       "cache-control": "public, s-maxage=45, stale-while-revalidate=30"
     }
   });

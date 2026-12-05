@@ -1,0 +1,244 @@
+.lab {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: auto;
+  background: oklch(0.18 0.008 55);
+  color: oklch(0.92 0.01 85);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lab-inner {
+  width: min(1200px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding: 2rem 0 4rem;
+  padding-bottom: max(4rem, env(safe-area-inset-bottom));
+}
+
+@media (min-width: 960px) {
+  .lab-inner {
+    padding-right: 18.5rem;
+  }
+}
+
+.lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.lab-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.lab-header p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: oklch(0.72 0.01 85);
+}
+
+.lab-error {
+  margin: 0 0 1rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: oklch(0.78 0.12 28);
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem 1.1rem;
+}
+
+@media (min-width: 720px) {
+  .lab-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.lab-card {
+  margin: 0;
+}
+
+.lab-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  background: oklch(0.14 0.008 55);
+  outline: 1px solid oklch(1 0 0 / 0.08);
+  cursor: pointer;
+  color: inherit;
+}
+
+.lab-frame:focus-visible {
+  outline: 2px solid oklch(0.78 0.12 28);
+  outline-offset: 3px;
+}
+
+.lab-frame[aria-pressed="true"] {
+  outline: 2px solid oklch(0.78 0.12 28);
+  outline-offset: 2px;
+}
+
+.lab-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lab-num {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: oklch(0.95 0.02 85 / 0.85);
+  pointer-events: none;
+}
+
+.lab-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.55rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.lab-caption strong {
+  font-weight: 600;
+}
+
+.lab-caption small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: oklch(0.68 0.01 85);
+}
+
+.lab-panel {
+  margin-top: 2rem;
+  padding: 1rem 1rem 1.15rem;
+  border-radius: 4px;
+  background: oklch(0.22 0.008 55);
+  outline: 1px solid oklch(1 0 0 / 0.08);
+}
+
+@media (min-width: 960px) {
+  .lab-panel {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2;
+    width: 16.5rem;
+    margin-top: 0;
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+  }
+}
+
+.lab-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.lab-panel-head p {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-reset {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 0;
+  border-radius: 2px;
+  background: oklch(1 0 0 / 0.1);
+  color: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition-property: scale, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.lab-reset:active {
+  scale: 0.96;
+}
+
+.lab-reset:focus-visible {
+  outline: 2px solid oklch(0.78 0.12 28);
+  outline-offset: 2px;
+}
+
+.lab-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.75rem;
+  color: oklch(0.78 0.01 85);
+}
+
+.lab-slider span {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lab-slider-value {
+  font-variant-numeric: tabular-nums;
+  color: oklch(0.92 0.01 85);
+}
+
+.lab-slider input[type="range"] {
+  width: 100%;
+  height: 1.5rem;
+  margin: 0;
+  font-size: 16px;
+  accent-color: oklch(0.72 0.14 28);
+}
+
+.lab-slider input[type="range"]:focus-visible {
+  outline: 2px solid oklch(0.78 0.12 28);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lab-reset:hover {
+    background: oklch(1 0 0 / 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab *,
+  .lab-reset {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .lab-reset:active {
+    scale: 1;
+  }
+}
