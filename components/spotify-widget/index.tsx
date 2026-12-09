@@ -1,8 +1,5 @@
 "use client";
 import useSWR, { type Fetcher } from "swr";
-import { AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import { ExpandedWidget } from "./expanded-widget";
 import { RegularWidget } from "./regular-widget";
 import { WidgetBar } from "./widget-bar";
 import { SpotifyData } from "interfaces";
@@ -17,10 +14,8 @@ const refreshInterval = 1000 * 30;
 
 export function SpotifyWidget() {
   const { data } = useSWR("/api/spotify", fetcher, {
-    refreshInterval,
+    refreshInterval
   });
-
-  const [isExpanded, setIsExpanded] = useState(false);
 
   if (!data) return null;
   if (!data.isPlaying) return null;
@@ -31,22 +26,9 @@ export function SpotifyWidget() {
       ms={data.progressMs}
       totalDuration={data.durationMs}
     >
-      <RegularWidget
-        isExpanded={isExpanded}
-        {...data}
-      >
-        <WidgetBar onExpand={setIsExpanded.bind(null, true)} />
+      <RegularWidget {...data}>
+        <WidgetBar />
       </RegularWidget>
-      <AnimatePresence>
-        {isExpanded && (
-          <ExpandedWidget
-            {...data}
-            key={"expanded-widget"}
-          >
-            <WidgetBar onExpand={setIsExpanded.bind(null, false)} />
-          </ExpandedWidget>
-        )}
-      </AnimatePresence>
     </CurrentMSProvider>
   );
 }

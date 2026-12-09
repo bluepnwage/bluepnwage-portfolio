@@ -1,7 +1,7 @@
 export const FRINGE_STUDY = 25;
 
 /** Lab studies used on Deck project cards (order matches project index). */
-export const PROJECT_CARD_STUDIES = [
+const PROJECT_CARD_STUDIES = [
   { n: 14, name: "Split" },
   { n: 41, name: "Sash" },
   { n: 25, name: "Fringe" },

@@ -1,9 +1,7 @@
-"use client";
-
 import type { CSSProperties, ReactNode } from "react";
 import { groundColorCss, type GroundColor } from "./ground-color";
 
-export function SkipLink() {
+function SkipLink() {
   return (
     <a
       className="home-skip"
@@ -20,7 +18,6 @@ export function Page({
   direction,
   groundColor,
   ground,
-  player,
   children
 }: {
   displayClass: string;
@@ -28,7 +25,6 @@ export function Page({
   direction?: string;
   groundColor?: GroundColor;
   ground?: ReactNode;
-  player?: boolean;
   children: ReactNode;
 }) {
   const style = groundColor
@@ -40,7 +36,6 @@ export function Page({
       className={`wrap-page ${displayClass}`}
       data-kind={kind}
       data-direction={direction}
-      data-player={player === false ? "off" : player ? "" : undefined}
       style={style}
     >
       {ground}

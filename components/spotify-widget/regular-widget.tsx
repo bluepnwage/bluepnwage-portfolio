@@ -1,22 +1,20 @@
-import { useAnimate, motion } from "framer-motion";
+import { motion, useAnimate } from "framer-motion";
 import { SpotifyData } from "interfaces";
 import { useEffect, useState } from "react";
 import { useMeasure } from "util/use-measure";
 
 type PropTypes = {
-  isExpanded: boolean;
   children: React.ReactNode;
 } & SpotifyData;
 
-export function RegularWidget({ isExpanded, children, ...data }: PropTypes) {
+export function RegularWidget({ children, ...data }: PropTypes) {
   const [textRef, textRect] = useMeasure();
   const [containerRef, containerRect] = useMeasure();
   const [direction, setDirection] = useState(false);
   const [, animate] = useAnimate();
 
   useEffect(() => {
-    if (isExpanded) return;
-    if (!data?.isPlaying) return;
+    if (!data.isPlaying) return;
     if (!textRef.current) return;
 
     const transition = {
@@ -43,27 +41,24 @@ export function RegularWidget({ isExpanded, children, ...data }: PropTypes) {
         transition
       );
     }
-  }, [direction, data?.isPlaying, textRect.width, containerRect.width, isExpanded]);
+  }, [direction, data.isPlaying, textRect.width, containerRect.width, animate, textRef]);
 
   return (
     <motion.div
-      layout
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      layoutId="widget-container"
       transition={{ duration: 0.5, type: "spring", bounce: 0 }}
-      className="fixed hidden md:block bottom-4 right-4 text-gray-100 z-50 w-1/6 bg-neutral-900 border  border-neutral-600 p-4 rounded"
+      className="fixed hidden md:block bottom-4 right-4 text-gray-100 z-50 w-1/6 bg-neutral-900 border border-neutral-600 p-4 rounded"
     >
       <div>
         {children}
         <div className="flex gap-4 items-center">
-          <motion.img
+          <img
             src={data.albumImageUrl}
+            alt=""
             height={75}
             width={75}
-            className="rounded "
-            layoutId="widget-image"
-            transition={{ duration: 0.3 }}
+            className="rounded"
           />
           <div
             ref={containerRef}
@@ -73,27 +68,17 @@ export function RegularWidget({ isExpanded, children, ...data }: PropTypes) {
               <motion.span
                 key={data.title}
                 ref={textRef}
-                animate={{
-                  opacity: isExpanded ? 0 : 1
-                }}
-                transition={{ duration: 0.15, delay: isExpanded ? 0 : 0.3 }}
                 className="text-nowrap absolute flex items-center gap-2"
               >
                 {data.title}{" "}
                 {data.explicit && (
-                  <span className="bg-neutral-50 rounded-sm h-3 w-3 flex items-center justify-center  text-[10px] text-neutral-900">
+                  <span className="bg-neutral-50 rounded-sm h-3 w-3 flex items-center justify-center text-[10px] text-neutral-900">
                     E
                   </span>
                 )}
               </motion.span>
             </p>
-            <motion.p
-              animate={{ opacity: isExpanded ? 0 : 1 }}
-              transition={{ duration: 0.15, delay: isExpanded ? 0 : 0.3 }}
-              className="text-gray-300 text-sm"
-            >
-              {data.artist}
-            </motion.p>
+            <p className="text-gray-300 text-sm">{data.artist}</p>
           </div>
         </div>
       </div>

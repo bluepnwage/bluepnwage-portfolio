@@ -1,27 +1,17 @@
-"use client";
-
-import { useSpotify } from "util/use-spotify";
-import { WASH_BG_DEFAULTS, WIDGET_BG_DEFAULTS } from "./home/background-defaults";
+import { WASH_BG_DEFAULTS } from "./home/background-defaults";
 import { Page } from "./home/chrome";
 import { FRINGE_STUDY } from "./home/content";
-import { DeckCards, DeckPlayer } from "./home/deck";
+import { DeckCards } from "./home/deck";
 import { FringeField, FringeTile } from "./home/fringe-field";
-import {
-  GROUND_COLOR_DEFAULTS,
-  WIDGET_GROUND_DEFAULT,
-  shaderParamsWithGround
-} from "./home/ground-color";
+import { HomeDeckPlayer } from "./home/home-deck-player";
+import { GROUND_COLOR_DEFAULTS, shaderParamsWithGround } from "./home/ground-color";
 import { PosterChrome } from "./home/poster";
 import "./home/home.css";
 
 const GROUND = GROUND_COLOR_DEFAULTS[2];
 const GROUND_PARAMS = shaderParamsWithGround(WASH_BG_DEFAULTS, GROUND);
-const WIDGET_PARAMS = shaderParamsWithGround(WIDGET_BG_DEFAULTS, WIDGET_GROUND_DEFAULT);
 
 export function HomeView({ displayClass }: { displayClass: string }) {
-  const { data } = useSpotify();
-  const playing = Boolean(data?.isPlaying);
-
   return (
     <FringeField>
       <Page
@@ -29,7 +19,6 @@ export function HomeView({ displayClass }: { displayClass: string }) {
         kind="deck"
         direction="wash"
         groundColor={GROUND}
-        player={playing}
         ground={
           <FringeTile
             className="wrap-ground-canvas"
@@ -40,12 +29,7 @@ export function HomeView({ displayClass }: { displayClass: string }) {
         }
       >
         <PosterChrome />
-        {playing && data ? (
-          <DeckPlayer
-            params={WIDGET_PARAMS}
-            data={data}
-          />
-        ) : null}
+        <HomeDeckPlayer />
         <DeckCards />
       </Page>
     </FringeField>

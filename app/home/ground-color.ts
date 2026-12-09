@@ -1,4 +1,3 @@
-import { BG_RGB } from "util/wrapped-shader/bg-rgb";
 import type { StudyParams } from "util/wrapped-shader/params";
 
 export type GroundColor = {
@@ -19,26 +18,11 @@ export const WIDGET_GROUND_DEFAULT: GroundColor = {
   h: 239
 };
 
-export type ProtoGroundVariantIndex = keyof typeof GROUND_COLOR_DEFAULTS;
-
-export const GROUND_COLOR_SLIDERS: {
-  key: keyof GroundColor;
-  label: string;
-  min: number;
-  max: number;
-  step: number;
-}[] = [
-  { key: "l", label: "BG lightness", min: 0, max: 0.35, step: 0.005 },
-  { key: "c", label: "BG chroma", min: 0, max: 0.04, step: 0.001 },
-  { key: "h", label: "BG hue", min: 0, max: 360, step: 1 }
-];
-
 export function groundColorCss({ l, c, h }: GroundColor) {
   return `oklch(${l} ${c} ${h})`;
 }
 
-/** sRGB 0–1 for the wrapped shader `uBg` uniform (same encoding as `BG_RGB`). */
-export function groundColorToShaderRgb({ l, c, h }: GroundColor): [number, number, number] {
+function groundColorToShaderRgb({ l, c, h }: GroundColor): [number, number, number] {
   const hr = (h * Math.PI) / 180;
   const a = c * Math.cos(hr);
   const b = c * Math.sin(hr);
@@ -68,8 +52,4 @@ export function groundColorToShaderRgb({ l, c, h }: GroundColor): [number, numbe
 export function shaderParamsWithGround(params: StudyParams, color: GroundColor): StudyParams {
   const [bgR, bgG, bgB] = groundColorToShaderRgb(color);
   return { ...params, bgR, bgG, bgB };
-}
-
-export function defaultShaderBg(): Pick<StudyParams, "bgR" | "bgG" | "bgB"> {
-  return { bgR: BG_RGB[0], bgG: BG_RGB[1], bgB: BG_RGB[2] };
 }

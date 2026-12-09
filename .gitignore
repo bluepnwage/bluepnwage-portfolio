@@ -44,3 +44,6 @@ yarn-error.log*
 
 # local Spotify reference screenshots
 /spotify-imgs/
+
+# local Spotify refresh-token setup notes
+spotify-refresh-token.md

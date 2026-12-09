@@ -2,11 +2,9 @@ import { BG_RGB } from "./bg-rgb";
 import { defaultStudyParams, type StudyParams } from "./params";
 import { fragmentShader, vertexShader } from "./shader";
 
-export { BG_RGB } from "./bg-rgb";
-
 const MAX_DPR = 1.25;
 
-export type StudyTile = {
+type StudyTile = {
   id: number;
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;

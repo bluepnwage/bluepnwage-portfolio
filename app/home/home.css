@@ -131,14 +131,14 @@
 
 .wrap-page[data-kind="deck"] .wrap-main {
   padding-top: 4.5rem;
-  padding-bottom: calc(
-    var(--home-dock-bottom) + var(--home-dock-height) + var(--home-dock-gap)
-  );
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
   anchor-name: --home-col;
 }
 
-.wrap-page[data-kind="deck"][data-player="off"] .wrap-main {
-  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+.wrap-page[data-kind="deck"] .wrap-main:has(.wrap-card-lead) {
+  padding-bottom: calc(
+    var(--home-dock-bottom) + var(--home-dock-height) + var(--home-dock-gap)
+  );
 }
 
 .wrap-page[data-kind="deck"] .wrap-section-title {

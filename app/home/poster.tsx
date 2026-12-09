@@ -1,5 +1,3 @@
-"use client";
-
 import { BIO, CONTACTS } from "./content";
 
 const [firstName, lastName] = BIO.name.split(" ");

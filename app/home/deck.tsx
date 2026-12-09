@@ -2,13 +2,8 @@
 
 import type { SpotifyData } from "interfaces";
 import type { StudyParams } from "util/wrapped-shader/params";
-import {
-  ClockProvider,
-  DOCK_FIXTURE,
-  ExplicitBadge,
-  ProgressBar,
-  SpotifyLogo
-} from "./dock-player";
+import { ClockProvider, ExplicitBadge, ProgressBar, SpotifyLogo } from "./dock-player";
+import { SPOTIFY_MOCK_NOW_PLAYING } from "util/spotify-mock";
 import { PROJECTS, PROJECTS_HEADING, projectCardStudy } from "./content";
 import { FringeTile } from "./fringe-field";
 
@@ -101,7 +96,7 @@ function DeckProjectCard({
 
 export function DeckPlayer({
   params,
-  data = DOCK_FIXTURE
+  data = SPOTIFY_MOCK_NOW_PLAYING
 }: {
   params?: StudyParams;
   data?: SpotifyData;
