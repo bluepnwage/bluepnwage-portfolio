@@ -2,7 +2,7 @@
 
 import type { SpotifyData } from "interfaces";
 import type { StudyParams } from "util/wrapped-shader/params";
-import { ClockProvider, ExplicitBadge, ProgressBar, SpotifyLogo } from "./dock-player";
+import { ClockProvider, ExplicitBadge, ProgressBar, SpotifyLogo } from "./spotify-player";
 import { SPOTIFY_MOCK_NOW_PLAYING } from "util/spotify-mock";
 import { PROJECTS, PROJECTS_HEADING, projectCardStudy } from "./content";
 import { FringeTile } from "./fringe-field";
@@ -94,7 +94,7 @@ function DeckProjectCard({
   );
 }
 
-export function DeckPlayer({
+export function BillboardPlayer({
   params,
   data = SPOTIFY_MOCK_NOW_PLAYING
 }: {
@@ -108,39 +108,54 @@ export function DeckPlayer({
       durationMs={data.durationMs}
     >
       <article
-        className="wrap-card wrap-card-lead"
+        className="wrap-card wrap-billboard"
         aria-label="Currently playing"
       >
         <FringeTile
           className="wrap-card-liquid"
           params={params}
         />
-        <div className="wrap-card-body wrap-dock-body">
-          <p className="proto-kicker wrap-dock-kicker">
-            <span className="wrap-now-kicker">
-              <SpotifyLogo />
-              Currently playing
-            </span>
-          </p>
-          <div className="wrap-dock-row">
+        <span
+          className="wrap-billboard-lamps"
+          aria-hidden="true"
+        >
+          <span className="wrap-billboard-lamp wrap-billboard-lamp-l" />
+          <span className="wrap-billboard-lamp wrap-billboard-lamp-r" />
+        </span>
+        <div className="wrap-card-body wrap-billboard-body">
+          <div className="wrap-billboard-led">
             <a
-              className="wrap-dock-art-hit"
+              className="wrap-vinyl-hit"
               href={data.albumUrl}
               target="_blank"
               rel="noreferrer"
             >
-              <img
-                src={data.albumImageUrl}
-                alt={`${data.album} cover`}
-                width={48}
-                height={48}
-                decoding="async"
-                className="proto-art wrap-dock-art"
-              />
+              <span className="sr-only">{data.album} cover</span>
+              <span
+                className="wrap-vinyl"
+                aria-hidden="true"
+              >
+                <span className="wrap-vinyl-disc">
+                  <img
+                    src={data.albumImageUrl}
+                    alt=""
+                    width={30}
+                    height={30}
+                    decoding="async"
+                    className="wrap-vinyl-label"
+                  />
+                </span>
+              </span>
             </a>
-            <div className="wrap-dock-track">
+            <div className="wrap-billboard-copy">
+              <p className="proto-kicker wrap-now-playing-kicker">
+                <span className="wrap-now-kicker">
+                  <SpotifyLogo />
+                  Currently playing
+                </span>
+              </p>
               <p
-                className="proto-title"
+                className="wrap-billboard-title"
                 title={data.title}
               >
                 <a
@@ -152,7 +167,10 @@ export function DeckPlayer({
                   {data.explicit ? <ExplicitBadge /> : null}
                 </a>
               </p>
-              <p className="proto-artist">
+              <p
+                className="wrap-billboard-artist"
+                title={`${data.artist} — ${data.album}`}
+              >
                 <a
                   href={data.artistUrl}
                   target="_blank"
@@ -160,11 +178,24 @@ export function DeckPlayer({
                 >
                   {data.artist}
                 </a>
+                <span
+                  className="wrap-billboard-sep"
+                  aria-hidden="true"
+                >
+                  {" \u2192 "}
+                </span>
+                <a
+                  href={data.albumUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {data.album}
+                </a>
               </p>
+              <div className="wrap-billboard-progress">
+                <ProgressBar />
+              </div>
             </div>
-          </div>
-          <div className="wrap-dock-progress">
-            <ProgressBar times={false} />
           </div>
         </div>
       </article>

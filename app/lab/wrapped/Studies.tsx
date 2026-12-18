@@ -1,7 +1,7 @@
 "use client";
 
+import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
 import { useReducedMotion } from "framer-motion";
 import { defaultStudyParams, PARAM_SLIDERS, type StudyParams } from "util/wrapped-shader/params";
 import { createRenderer, type LiquidRenderer } from "util/wrapped-shader/renderer";
@@ -84,7 +84,12 @@ export function Studies({ displayClass }: { displayClass: string }) {
     <div className={`lab ${displayClass}`}>
       <div className="lab-inner">
         <header className="lab-header">
-          <h1>Thirteen studies.</h1>
+          <div>
+            <p className="lab-kicker">
+              <Link href="/lab">Lab</Link>
+            </p>
+            <h1>Thirteen studies.</h1>
+          </div>
           <p>Click a study, then use the sliders. Reset returns that study to its original look.</p>
         </header>
         {error ? <p className="lab-error">{error}</p> : null}
@@ -148,7 +153,7 @@ export function Studies({ displayClass }: { displayClass: string }) {
     </div>
   );
 
-  return createPortal(tree, document.body);
+  return tree;
 }
 
 function StudyTile({ study, params }: { study: number; params: StudyParams }) {

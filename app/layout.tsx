@@ -23,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       className="dark"
+      data-scroll-behavior="smooth"
     >
       <head>
         <link

@@ -2,7 +2,7 @@ import type { SpotifyData } from "interfaces";
 
 const spotifyPlaceholder = "https://open.spotify.com";
 
-/** Shared demo track for the home dock and local Spotify API mock. */
+/** Shared demo track for the home player and local Spotify API mock. */
 export const SPOTIFY_MOCK_NOW_PLAYING: SpotifyData = {
   isPlaying: true,
   title: "#BrooklynBloodPop! (feat. a featured artist with a long name)",

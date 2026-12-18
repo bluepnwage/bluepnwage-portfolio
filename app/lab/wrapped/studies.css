@@ -31,6 +31,24 @@
   margin-bottom: 1.75rem;
 }
 
+.lab-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: oklch(0.68 0.01 85);
+}
+
+.lab-kicker a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lab-kicker a:focus-visible {
+  outline: 2px solid oklch(0.78 0.12 28);
+  outline-offset: 3px;
+}
+
 .lab-header h1 {
   margin: 0;
   font-size: 1.5rem;
@@ -228,6 +246,12 @@
 @media (hover: hover) and (pointer: fine) {
   .lab-reset:hover {
     background: oklch(1 0 0 / 0.16);
+  }
+
+  .lab-kicker a:hover {
+    color: oklch(0.92 0.01 85);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 }
 
