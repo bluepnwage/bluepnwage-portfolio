@@ -1,7 +1,5 @@
-import createMDX from "@next/mdx";
-
 const nextConfig = {
-  pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
+  pageExtensions: ["js", "jsx", "ts", "tsx"],
   reactStrictMode: true,
   // images: { domains: ["i.scdn.co"], remotePatterns: },
   logging: {
@@ -11,10 +9,6 @@ const nextConfig = {
   },
   async headers() {
     return [
-      {
-        source: "/lab/:path*",
-        headers: [{ key: "x-robots-tag", value: "noindex, nofollow" }, ...securityHeaders]
-      },
       {
         source: "/:path*",
         headers: [{ key: "x-robots-tag", value: "all" }, ...securityHeaders]
@@ -56,11 +50,4 @@ const securityHeaders = [
   }
 ];
 
-const withMDX = createMDX({
-  options: {
-    // rehypePlugins: ["rehype-pretty-code"],`
-    remarkPlugins: ["remark-frontmatter", "remark-mdx-frontmatter"]
-  }
-});
-
-export default withMDX(nextConfig);
+export default nextConfig;

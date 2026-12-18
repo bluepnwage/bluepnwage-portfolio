@@ -15,7 +15,7 @@ There is no test script.
 
 ### Layout
 
-- `app/` — routes, layouts, MDX pages, and API routes
+- `app/` — routes, layouts, and API routes
 - `components/` — UI
 - `util/` — helpers and hooks
 - `styles/` — global CSS

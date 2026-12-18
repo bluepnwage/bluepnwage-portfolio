@@ -25,6 +25,7 @@ type WorkingRenderer = {
   setTime: (next: number) => void;
   setClock: (running: boolean) => void;
   setReduced: (next: boolean) => void;
+  renderTo: (target: CanvasRenderingContext2D, study: number, params: StudyParams, width: number, height: number) => void;
   destroy: () => void;
 };
 
@@ -66,27 +67,16 @@ export function createRenderer(): LiquidRenderer {
   let clock = true;
   let hidden = document.hidden;
 
-  const drawTile = (tile: StudyTile) => {
-    const rect = tile.canvas.getBoundingClientRect();
-    if (rect.width < 2 || rect.height < 2) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-    const width = Math.max(1, Math.round(rect.width * dpr));
-    const height = Math.max(1, Math.round(rect.height * dpr));
+  const applyPass = (study: number, params: StudyParams, width: number, height: number) => {
     if (glCanvas.width !== width || glCanvas.height !== height) {
       glCanvas.width = width;
       glCanvas.height = height;
       gl.viewport(0, 0, width, height);
     }
-    if (tile.canvas.width !== width || tile.canvas.height !== height) {
-      tile.canvas.width = width;
-      tile.canvas.height = height;
-    }
-
-    const params = tile.params ?? defaultStudyParams;
     gl.uniform2f(loc.uResolution, width, height);
     gl.uniform1f(loc.uTime, reduced ? 0 : time * params.speed);
     gl.uniform1f(loc.uFrame, reduced ? 0 : frame);
-    gl.uniform1i(loc.uStudy, tile.study);
+    gl.uniform1i(loc.uStudy, study);
     gl.uniform3f(loc.uBg, params.bgR, params.bgG, params.bgB);
     gl.uniform1f(loc.uGrain, params.grain);
     gl.uniform1f(loc.uGrainSize, params.grainSize);
@@ -100,6 +90,19 @@ export function createRenderer(): LiquidRenderer {
     gl.uniform1f(loc.uIntensity, params.intensity);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  const drawTile = (tile: StudyTile) => {
+    const rect = tile.canvas.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    const width = Math.max(1, Math.round(rect.width * dpr));
+    const height = Math.max(1, Math.round(rect.height * dpr));
+    if (tile.canvas.width !== width || tile.canvas.height !== height) {
+      tile.canvas.width = width;
+      tile.canvas.height = height;
+    }
+    applyPass(tile.study, tile.params ?? defaultStudyParams, width, height);
     tile.ctx.drawImage(glCanvas, 0, 0, width, height);
   };
 
@@ -169,6 +172,17 @@ export function createRenderer(): LiquidRenderer {
         time = 0;
         frame = 0;
       }
+    },
+    renderTo(target, study, params, width, height) {
+      const w = Math.max(1, Math.round(width));
+      const h = Math.max(1, Math.round(height));
+      const canvas = target.canvas;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      applyPass(study, params, w, h);
+      target.drawImage(glCanvas, 0, 0, w, h);
     },
     destroy() {
       running = false;

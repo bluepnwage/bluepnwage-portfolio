@@ -3,7 +3,7 @@ const config = {
   siteUrl: process.env.SITE_URL || "https://agiscarty.com/",
   generateRobotsTxt: true,
   generateIndexSitemap: false,
-  exclude: ["/lab", "/lab/*", "/api/lab/*"],
+  exclude: ["/api/lab/*"],
   // optional
   robotsTxtOptions: {
     robotsTxtOptions: {

@@ -1,5 +1,7 @@
 import { defaultStudyParams, type StudyParams } from "util/wrapped-shader/params";
 
+export type { StudyParams };
+
 export const MISSING_PATH =
   "/recipes/use-measure/unpublished-notes-from-the-collectivite-flag-vote-archive";
 

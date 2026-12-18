@@ -9,7 +9,7 @@ const display = Archivo({
 
 export const metadata: Metadata = {
   title: "Wrapped studies",
-  robots: { index: false, follow: false }
+  description: "Thirteen shader studies. Click one, tweak the sliders, export a PNG or a short video."
 };
 
 export default function WrappedLabPage() {
